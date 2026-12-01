@@ -1,19 +1,21 @@
-
-import { Component, OnInit, signal } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { LancamentoService } from '../../../core/services/lancamento.service';
+import { Component, OnInit, signal } from '@angular/core';
 import { LancamentoResponse } from '../../../models/lancamento.model';
+import { LancamentoService } from '../../../core/services/lancamento.service';
 import { LancamentoForm } from '../lancamento-form/lancamento-form';
- 
+
 @Component({
-  selector: 'app-lancamento-lista',
   imports: [CurrencyPipe, DatePipe, LancamentoForm],
-  templateUrl: './lancamento-lista.html'
+  selector: 'app-lancamento-lista',
+  styleUrl: './lancamento-lista.css',
+  templateUrl: './lancamento-lista.html',
 })
+
 export class LancamentoLista implements OnInit {
   lancamentos = signal<LancamentoResponse[]>([]);
   carregando = signal(false);
   erro = signal('');
+  lancamentoSelecionado: LancamentoResponse | null = null;
  
   constructor(private lancamentoService: LancamentoService) {}
   ngOnInit(): void { this.carregar(); }
@@ -33,4 +35,17 @@ export class LancamentoLista implements OnInit {
       }
     });
   }
+  editar(lacamento: LancamentoResponse): void {
+    this.lancamentoSelecionado = { ...lacamento };
+  }
+  aoSalvar(): void {
+    this.lancamentoSelecionado = null;
+    this.carregar();
+  }
+
+  aoCancelar(): void {
+    this.lancamentoSelecionado = null;
+  }
+
 }
+
