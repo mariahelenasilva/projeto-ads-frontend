@@ -1,3 +1,4 @@
+
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
@@ -20,4 +21,8 @@ export class LancamentoService {
   buscarPorId(id: number) {
     return this.http.get<LancamentoResponse>(`${this.baseUrl}/${id}`);
   }
+  excluir(id: number) {
+    return this.http.delete<LancamentoResponse>(`${this.baseUrl}/${id}`);
+  }
 }
+
